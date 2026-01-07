@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tarjeta estilo Illutio (demo)</title>
+
+  <!-- Lottie -->
+  <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+
+  <!-- Icons (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --azul:#3f6fa8;
+      --azul-osc:#2e547f;
+      --blanco:#ffffff;
+      --texto:#173150;
+      --muted:#5f78a0;
+      --max: 980px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family: Arial, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--texto);
+      background: #f5f6f8;
+    }
+
+    /* ============ HEADER / HERO ============ */
+    header{
+      background: #fff;
+      padding: 16px 0 10px;
+    }
+    .brandbar{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 18px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+    }
+    .brandbar .logo{
+      height: 30px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color:#2c6fb7;
+      user-select:none;
+    }
+    .brandbar .logo .mark{
+      width:26px;height:26px;border-radius:6px;
+      border:2px solid #2c6fb7;
+      display:grid;place-items:center;
+      font-size:14px;
+    }
+
+    /* ===== Panel azul estilo HERO (reusable) ===== */
+    .blue-panel{
+      position: relative;
+      margin: 24px 18px;
+      border-radius: 28px 28px 24px 24px;
+      overflow: hidden;
+
+      background:
+        radial-gradient(420px 220px at 20% 30%, rgba(255,255,255,.18), transparent 60%),
+        radial-gradient(520px 260px at 80% 40%, rgba(255,255,255,.14), transparent 62%),
+        radial-gradient(620px 320px at 50% 10%, rgba(255,255,255,.10), transparent 65%),
+        linear-gradient(180deg, var(--azul) 0%, #2c4871 100%);
+
+      padding: 44px 18px 42px;
+      color:#fff;
+    }
+
+    /* HERO entra subiendo */
+    .hero{
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero.animate{
+      animation: heroUp 900ms cubic-bezier(.2,.9,.2,1) both;
+    }
+    @keyframes heroUp{
+      from{ transform: translateY(120px); opacity: 0; }
+      to  { transform: translateY(0);    opacity: 1; }
+    }
+
+    /* ====== CENTRADO COMO TU IMAGEN ====== */
+    .hero-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      gap: 12px;
+      min-height: 420px;
+    }
+
+    .avatar{
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid rgba(255,255,255,.75);
+      box-shadow: 0 18px 26px rgba(0,0,0,.22);
+      background: rgba(255,255,255,.18);
+    }
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .name{
+      margin: 6px 0 0;
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    .name::after{
+      content:"";
+      display:block;
+      width: 220px;
+      height: 3px;
+      background: rgba(140, 220, 255, .75);
+      margin: 14px auto 0;
+    }
+
+    .role{
+      margin: 0;
+      font-size: 34px;
+      font-weight: 800;
+      opacity: .95;
+      line-height: 1.15;
+    }
+
+    .social{
+      display:flex;
+      gap: 22px;
+      align-items:center;
+      justify-content:center;
+      margin-top: 10px;
+    }
+    .social a{
+      color:#fff;
+      opacity: .95;
+      font-size: 34px;
+      text-decoration:none;
+    }
+
+    .cta{
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top: 14px;
+    }
+    .btn{
+      border: 1px solid rgba(255,255,255,.55);
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 8px 12px;
+      border-radius: 2px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .btn:hover{ background: rgba(255,255,255,.16); transform: translateY(-1px); }
+    .btn.whats{ border-color: rgba(0,0,0,.15); background: #f3fff6; color:#1b6b35; }
+    .btn.mail{ background: #f0f6ff; color:#2a5a9a; border-color: rgba(0,0,0,.15); }
+    .btn.call{ background: #f8f8f8; color:#1f2d3d; border-color: rgba(0,0,0,.15); }
+    .btn.site{ background: #f0f6ff; color:#2a5a9a; border-color: rgba(0,0,0,.15); }
+
+    @media (max-width: 860px){
+      .hero-inner{ min-height: 360px; }
+      .avatar{ width: 180px; height: 180px; }
+      .name{ font-size: 38px; }
+      .role{ font-size: 24px; }
+      .social a{ font-size: 26px; }
+    }
+
+    /* ============ ABOUT ============ */
+    .about{
+      position:relative;
+      background: #fff;
+      overflow:hidden;
+      padding: 48px 18px;
+    }
+
+    .about::before{
+      content:"";
+      position:absolute;
+      inset:-90px;
+      pointer-events:none;
+      opacity:.95;
+      background:
+        radial-gradient(1100px 420px at 14% 58%, rgba(0,0,0,.10), transparent 62%),
+        radial-gradient(950px 360px  at 18% 58%, rgba(0,0,0,.07), transparent 62%),
+        radial-gradient(820px 300px  at 22% 58%, rgba(0,0,0,.05), transparent 62%),
+        radial-gradient(1200px 520px at 8% 54%, rgba(0,0,0,.035), transparent 60%),
+        radial-gradient(1000px 460px at 10% 56%, rgba(0,0,0,.028), transparent 60%),
+        repeating-linear-gradient(-7deg,
+          rgba(0,0,0,.012) 0px, rgba(0,0,0,.012) 9px,
+          transparent 9px, transparent 24px
+        ),
+        radial-gradient(1400px 800px at 45% 25%, rgba(0,0,0,.028), transparent 62%);
+      filter: blur(.2px);
+    }
+
+    .about-inner{
+      position:relative;
+      max-width: var(--max);
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 24px;
+      align-items:center;
+    }
+
+    .about h2{
+      margin:0;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing:-1px;
+      color:#203a5b;
+    }
+    .underline{
+      width: 220px;
+      height: 3px;
+      background: #2a63b8;
+      margin: 10px 0 18px;
+    }
+    .about p{
+      margin:0 0 14px;
+      font-size: 22px;
+      line-height:1.6;
+      color:#2a63b8;
+      max-width: 540px;
+    }
+    .about .strong{
+      margin-top: 8px;
+      font-size: 34px;
+      font-weight: 900;
+      color:#203a5b;
+    }
+
+    /* Contenedor de la animación */
+    .illusShine{
+      position:relative;
+      min-height: 360px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* El DIV que recibe Lottie también usa tu animación */
+    .illus{
+      width: min(520px, 100%);
+      max-width: 520px;
+      opacity: 0;
+      transform: translateY(160px);
+      filter: drop-shadow(0 22px 24px rgba(0,0,0,.08));
+      will-change: transform, opacity;
+    }
+    .about.is-inview .illus{
+      opacity: 1;
+      animation:
+        riseIn 900ms cubic-bezier(.2,.9,.2,1) both,
+        floaty 3.8s ease-in-out 900ms infinite;
+    }
+
+    @keyframes riseIn{
+      from{ transform: translateY(180px); opacity: 0; }
+      to  { transform: translateY(0px); opacity: 1; }
+    }
+    @keyframes floaty{
+      0%{ transform: translateY(0px); }
+      50%{ transform: translateY(-16px); }
+      100%{ transform: translateY(0px); }
+    }
+
+    /* ============ PORTFOLIO (AHORA IGUAL AL HERO) ============ */
+    .portfolio{
+      /* ya NO es full width plano: ahora es panel azul como hero */
+      padding: 0;
+      margin: 0;
+    }
+
+    .portfolio-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .portfolio h2{
+      margin:0;
+      text-align:center;
+      font-size: 22px;
+      font-weight: 900;
+      color:#fff;
+    }
+    .portfolio .line{
+      width: 90px;
+      height: 2px;
+      background: rgba(255,255,255,.75);
+      margin: 10px auto 22px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items:stretch;
+    }
+    .tile{
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 16px 30px rgba(0,0,0,.12);
+      overflow:hidden;
+      border-radius: 14px;
+    }
+    .tile.big{ grid-column: 1 / -1; }
+
+    .tile img, .tile iframe{
+      width:100%;
+      display:block;
+      border:0;
+      aspect-ratio: 16/9;
+    }
+
+    /* ============ QR + VCARD ============ */
+    .codes{
+      background:#fff;
+      padding: 36px 18px 48px;
+    }
+    .codes-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items:start;
+    }
+    .codeBox{
+      text-align:center;
+    }
+    .codeBox h3{
+      margin:0;
+      font-size: 20px;
+      font-weight: 900;
+      color:#203a5b;
+    }
+    .codeBox p{
+      margin: 6px 0 16px;
+      font-size: 12px;
+      color:#6b7a90;
+    }
+    .qrimg{
+      width: 120px; height: 120px;
+      border: 1px solid rgba(0,0,0,.18);
+      padding: 8px;
+      background:#fff;
+      display:block;
+      margin: 0 auto 14px auto;
+    }
+    .miniBtn{
+      display:inline-block;
+      margin: 0 auto;
+      background:#2a63b8;
+      color:#fff;
+      border:0;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor:pointer;
+    }
+
+    /* ============ FOOTER ============ */
+    .footer{
+      background:#0a0a0a;
+      color:#fff;
+      padding: 26px 18px;
+    }
+    .footer-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      text-align:center;
+      font-size: 16px;
+      line-height:1.6;
+    }
+    .footer a{
+      color:#25c28a;
+      font-weight:900;
+      text-decoration: underline;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 860px){
+      .about-inner{ grid-template-columns: 1fr; }
+      .about h2{ font-size: 44px; }
+      .about p{ font-size: 18px; }
+      .about .strong{ font-size: 26px; }
+      .illusShine{ min-height: 320px; }
+      .grid{ grid-template-columns: 1fr; }
+      .codes-inner{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGO ARRIBA -->
+  <header>
+    <div class="brandbar">
+      <div class="logo">
+        <span class="mark">◉</span>
+        <span>ILLUTIO</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO AZUL -->
+  <section class="hero blue-panel" id="inicio">
+    <div class="hero-inner">
+      <div class="avatar">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" alt="Foto de perfil">
+      </div>
+
+      <p class="name">Fernanda Garcia Gaxiola</p>
+      <p class="role">Illutio<br>CEO</p>
+
+      <div class="social" aria-label="Redes sociales">
+        <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+
+      <div class="cta">
+        <a class="btn whats" href="https://wa.me/5210000000000?text=Hola%20quiero%20informes" target="_blank" rel="noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> Envíame Whats
+        </a>
+        <a class="btn mail" href="mailto:correo@dominio.com">
+          <i class="fa-regular fa-envelope"></i> Envíame un Email
+        </a>
+        <a class="btn call" href="tel:+5210000000000">
+          <i class="fa-solid fa-phone"></i> Llamar ahora
+        </a>
+        <a class="btn site" href="https://tusitio.com" target="_blank" rel="noreferrer">
+          <i class="fa-solid fa-globe"></i> Website
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div>
+        <h2>Acerca de</h2>
+        <div class="underline"></div>
+
+        <p>
+          Soy emprendedor y creador. Tengo más de 10 años de experiencia en Realidad Aumentada y software para empresas.
+          Me encanta el reconocimiento facial, modelos 3D, VR y UX.
+        </p>
+
+        <p class="strong">Amante de la tecnología y los negocios.</p>
+      </div>
+
+      <div class="illusShine">
+        <div id="illusLottie" class="illus" aria-label="Ilustración animada"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO (AHORA ES CUADRO AZUL COMO HERO) -->
+  <section class="portfolio" id="portfolio">
+    <div class="blue-panel">
+      <div class="portfolio-inner">
+        <h2>Portfolio</h2>
+        <div class="line"></div>
+
+       <div class="grid">
+  <div class="tile big">
+    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1400&q=80" alt="Proyecto principal">
+  </div>
+
+  <div class="tile">
+    <iframe src="https://www.youtube.com/embed/0m81h-iE17k" title="Video 1" allowfullscreen></iframe>
+  </div>
+
+  <div class="tile">
+    <iframe src="https://www.youtube.com/embed/_dfVxVZmQnU" title="Video 2" allowfullscreen></iframe>
+  </div>
+
+  <div class="tile">
+    <iframe src="https://www.youtube.com/embed/WpeN4FUtguU" title="Video 3" allowfullscreen></iframe>
+  </div>
+
+  <div class="tile">
+    <iframe src="https://www.youtube.com/embed/WpeN4FUtguU" title="Video 4" allowfullscreen></iframe>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QR + VCARD -->
+  <section class="codes" id="codigos">
+    <div class="codes-inner">
+      <div class="codeBox">
+        <h3>Código QR</h3>
+        <p>para compartir tarjeta</p>
+        <img class="qrimg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://tusitio.com" alt="QR">
+        <p style="margin-top:14px;font-size:11px;color:#6b7a90;">Escanea para abrir la tarjeta.</p>
+      </div>
+
+       <div class="codeBox">
+        <h3>Código QR</h3>
+        <p>contactar</p>
+        <img class="qrimg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://tusitio.com" alt="QR">
+        <p style="margin-top:14px;font-size:11px;color:#6b7a90;">Escanea para abrir la tarjeta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><b>Tarjeta de presentación creada por</b> <a href="#" target="_blank" rel="noreferrer">creaciones19.mx</a></p>
+      <p>© Todos los derechos reservados 2020 – 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== HERO: animación de entrada =====
+    window.addEventListener("load", () => {
+      const hero = document.getElementById("inicio");
+      if (hero) setTimeout(() => hero.classList.add("animate"), 120);
+    });
+
+    // ===== ABOUT: activa animación cuando entra a viewport =====
+    (function(){
+      const about = document.getElementById("about");
+      if (!about) return;
+
+      const activateAbout = () => about.classList.add("is-inview");
+
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            activateAbout();
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.22 });
+
+      io.observe(about);
+
+      // respaldo (por si carga ya abajo o raro)
+      window.addEventListener("load", ()=> setTimeout(activateAbout, 250));
+    })();
+
+    // ===== LOTTIE: carga la animación del ABOUT =====
+    (function(){
+      const el = document.getElementById("illusLottie");
+      if (!el) return;
+
+      lottie.loadAnimation({
+        container: el,
+        renderer: "svg",
+        loop: true,
+        autoplay: true,
+        path: "business-success-vision.json"
+      });
+    })();
+
+    // ===== QR vCard real =====
+    const vcardText =
+`BEGIN:VCARD
+VERSION:3.0
+FN:Eduardo Juárez
+ORG:Illutio
+TITLE:CEO
+TEL;TYPE=CELL:+5210000000000
+EMAIL:correo@dominio.com
+URL:https://tusitio.com
+END:VCARD`;
+
+    const vcardQr = document.getElementById("vcardQr");
+    if (vcardQr){
+      vcardQr.src = `https://chart.googleapis.com/chart?cht=qr&chs=180x180&chl=${encodeURIComponent(vcardText)}`;
+    }
+
+    // ===== Botón descarga .vcf =====
+    const vcardBtn = document.getElementById("vcardBtn");
+    if (vcardBtn){
+      vcardBtn.addEventListener("click", ()=>{
+        const blob = new Blob([vcardText], { type: "text/vcard;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "contacto.vcf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+    }
+  </script>
+
+</body>
+</html>
